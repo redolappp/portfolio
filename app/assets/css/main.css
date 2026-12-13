@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,800;1,600;1,700&display=swap');
+@import "tailwindcss";
+
+/* Design tokens: colors and fonts used across the whole site */
+@theme {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-canvas: #b9def3;      /* sky blue page background */
+  --color-ink: #0b2f4a;         /* main text */
+  --color-ink-soft: #2f5470;    /* secondary text */
+  --color-accent: #0369a1;      /* buttons */
+  --color-accent-dark: #075985; /* button hover, small labels */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Smooth scrolling between sections (skipped if the visitor prefers reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Keep section titles clear of the fixed navbar after a jump */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .section-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  /* Soft see-through panel so content sits on the page instead of inside white boxes */
+  .glass-card {
+    background-color: rgb(255 255 255 / 0.4);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    border-radius: 1.5rem;
+  }
+
+  .tag {
+    display: inline-block;
+    border-radius: 9999px;
+    background-color: rgb(255 255 255 / 0.6);
+    padding: 0.375rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid rgb(255 255 255 / 0.8);
+  }
+
+  .name-shadow {
+    text-shadow: 3px 3px 0 #8fc4e4;
+  }
+
+  .fade-up {
+    animation: fade-up 0.8s ease both;
+  }
+
+  /*
+    Hero photo.
+    Phones: the bottom of the photo fades softly into the background.
+    Tablet and desktop: "pop-out". The photo is clipped by the blob shape, with extra room
+    above it so the head can rise past the top edge. The box this class sits on is 110% of
+    the blob's height (the blob fills the bottom 100% / 1.1 of it).
+  */
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+  }
+
+  @media (min-width: 768px) {
+    .hero-photo {
+      -webkit-mask-image: url('/images/shape.png'), linear-gradient(to bottom, #000 70%, transparent 100%);
+      mask-image: url('/images/shape.png'), linear-gradient(to bottom, #000 70%, transparent 100%);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: left bottom, left top;
+      mask-position: left bottom, left top;
+      -webkit-mask-size: 100% calc(100% / 1.1), 100% 45%;
+      mask-size: 100% calc(100% / 1.1), 100% 45%;
+    }
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
+}
