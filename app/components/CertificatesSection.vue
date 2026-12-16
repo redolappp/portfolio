@@ -3,17 +3,17 @@ const certificates = [
   {
     title: 'HTML Certificate',
     issuer: 'SoloLearn',
-    src: '/images/certificates/sololearn-html.jpg',
+    src: '/images/certificates/sololearn-html.png',
   },
   {
     title: 'CSS Certificate',
     issuer: 'SoloLearn',
-    src: '/images/certificates/sololearn-css.jpg',
+    src: '/images/certificates/sololearn-css.png',
   },
   {
     title: 'JavaScript Certificate',
     issuer: 'SoloLearn',
-    src: '/images/certificates/sololearn-javascript.jpg',
+    src: '/images/certificates/sololearn-javascript.png',
   },
   {
     title: 'Certificate of Participation: Tinguha Volume 2 2026',
@@ -36,14 +36,14 @@ const selected = ref<{ src: string, alt: string } | null>(null)
         <li v-for="certificate in certificates" :key="certificate.title">
           <button
             type="button"
-            class="glass-card block h-full w-full overflow-hidden text-left transition hover:-translate-y-1"
+            class="glass-card flex h-full w-full flex-col overflow-hidden text-left transition hover:-translate-y-1"
             :aria-label="`View ${certificate.title}`"
             @click="selected = { src: certificate.src, alt: `${certificate.title}, ${certificate.issuer}` }"
           >
             <img
               :src="certificate.src"
               :alt="`${certificate.title}, ${certificate.issuer}`"
-              class="aspect-[1754/1238] w-full object-cover"
+              class="aspect-[1754/1238] w-full shrink-0 object-cover"
               loading="lazy"
             >
             <span class="block p-4">
