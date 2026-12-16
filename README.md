@@ -2,7 +2,7 @@
 
 A one-page, responsive personal portfolio made for IT110 Web Systems and Technologies at Caraga State University.
 
-**Live site:** _add your Vercel link here after deploying_
+**Live site:** https://angelpola-orajay.vercel.app/
 
 ## Sections
 
