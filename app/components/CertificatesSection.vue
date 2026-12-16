@@ -3,17 +3,17 @@ const certificates = [
   {
     title: 'HTML Certificate',
     issuer: 'SoloLearn',
-    src: '/images/certificates/sololearn-html.png',
+    src: '/images/certificates/sololearn-html.jpg',
   },
   {
     title: 'CSS Certificate',
     issuer: 'SoloLearn',
-    src: '/images/certificates/sololearn-css.png',
+    src: '/images/certificates/sololearn-css.jpg',
   },
   {
     title: 'JavaScript Certificate',
     issuer: 'SoloLearn',
-    src: '/images/certificates/sololearn-javascript.png',
+    src: '/images/certificates/sololearn-javascript.jpg',
   },
   {
     title: 'Certificate of Participation: Tinguha Volume 2 2026',
